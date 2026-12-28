@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: refund-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: refund_mvp
+      POSTGRES_USER: refund_app
+      POSTGRES_PASSWORD: local_dev_only_change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - refund_pgdata:/var/lib/postgresql/data
+      - ./seed:/seed:ro
+      - ./tests:/tests:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U refund_app -d refund_mvp"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    image: flyway/flyway:10
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["migrate"]
+    environment:
+      FLYWAY_URL: jdbc:postgresql://db:5432/refund_mvp
+      FLYWAY_USER: refund_app
+      FLYWAY_PASSWORD: local_dev_only_change_me
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql
+    volumes:
+      - ./migrations:/flyway/sql:ro
+
+volumes:
+  refund_pgdata:
