@@ -63,6 +63,14 @@ It supports:
 
 ![Customer AI Assistant](screenshots/04_customer_ai_assistant.webp)
 
+![Reconciliation Evidence](screenshots/05_reconciliation_evidence.webp)
+
+**5. Investigation workspace showing financial revisions, payment allocations, refund events and fund custody records.**
+
+![Reconciliation Resolved](screenshots/06_reconciliation_resolved.webp)
+
+**6. Operations dashboard after recording the investigation outcome, showing zero pending reconciliations.**
+
 ---
 
 ## 4. Refund Lifecycle
