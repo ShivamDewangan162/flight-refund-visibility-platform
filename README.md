@@ -1,75 +1,77 @@
-Flight Refund Visibility & AI-Assisted Exception Management Platform
+# Flight Refund Visibility & AI-Assisted Exception Management Platform
 
-An end-to-end product prototype designed to bring transparency, self-service tracking, and operational exception handling to airline refund journeys.
+[🚀 Live Demo]( [ADD LIVE DEMO URL] )
 
-Overview
+An end-to-end product prototype designed to bring transparency, self-service tracking and operational accountability to airline refund journeys.
 
-Airline refunds span multiple entities, fragmented payment rails, and unclear timelines. Travelers often struggle to verify whether the airline approved a payout, whether the booking platform received the funds, or when money will reach their bank—driving repeat support contacts and manual ops workload.
-Product Vision: Make flight refunds transparent, accountable, and proactive so customers never have to chase their money.
+## Problem
 
-Core Capabilities
+Airline refunds involve multiple entities, fragmented payment flows and unclear timelines. Customers often cannot determine whether an airline has approved a refund, whether the booking platform has received the funds, or when the money will reach their bank.
 
+**Product Vision:** Make flight refunds transparent, accountable and proactive so customers never have to chase their money.
 
-1. Customer Refund Tracking
+## Core Capabilities
 
-• Passenger-level refund status and eligible payout breakdown per booking.
-• Outstanding balance visibility and expected credit deadlines.
-• Demo customer login via OTP verification flow.
-• Clear fallback messaging whenever payment or reconciliation proof is pending.
+**1. Customer Refund Tracking**
+- Passenger-level refund status and payout breakdown.
+- Outstanding balance and expected credit deadlines.
+- Demo customer login through OTP verification.
+- Clear messaging when payment or reconciliation proof is pending.
 
-2. Operations & Exception Management
+**2. Operations & Exception Management**
+- Centralized reconciliation and exception queue.
+- Financial tracking across airline inflows, customer payouts and payment reversals.
+- Refund event audit trail and fund custody visibility.
+- Exception resolution workflows and working-hours SLA monitoring.
 
-• Centralized reconciliation queue for flagged refund cases.
-• Financial tracking across airline inflows, traveler payouts, and payment reversals.
-• Full audit log of refund events, state transitions, and fund custody.
-• Exception creation, routing, and resolution workflows with working-hours SLA alerts.
+**3. Nine-Stage Refund Lifecycle**
 
-3. Nine-Stage Refund Lifecycle & SLA Monitoring
+Tracks refunds through nine deterministic stages:
 
-The platform tracks refunds across nine deterministic stages (with payment reversals modeled separately as exception events):
-1. CANCELLATION_RECEIVED
-2. ELIGIBILITY_VERIFIED
-3. REFUND_PENDING_WITH_AIRLINE
-4. AIRLINE_APPROVED
-5. REFUND_TRANSFERRED_BY_AIRLINE
-6. MONEY_RECEIVED_BY_MMT
-7. PAYMENT_PROCESSING
-8. PAYMENT_PROCESSED
-9. BANK_CREDIT_VERIFIED
+1. `CANCELLATION_RECEIVED`
+2. `ELIGIBILITY_VERIFIED`
+3. `REFUND_PENDING_WITH_AIRLINE`
+4. `AIRLINE_APPROVED`
+5. `REFUND_TRANSFERRED_BY_AIRLINE`
+6. `MONEY_RECEIVED_BY_MMT`
+7. `PAYMENT_PROCESSING`
+8. `PAYMENT_PROCESSED`
+9. `BANK_CREDIT_VERIFIED`
 
-4. AI-Assisted Customer Support
+Payment reversals are modelled separately as exception events.
 
-• Gemini-powered assistant combining policy retrieval with live, verified customer refund records.
-• Strict guardrails preventing fabricated deadlines, unsupported payment promises, or unauthorized refund approvals.
+**4. AI-Assisted Customer Support**
+- Gemini-powered assistant using policy retrieval and customer refund records.
+- Guardrails against fabricated deadlines, unsupported payment promises and unauthorized refund approvals.
 
-North Star Metric
+## North Star Metric
 
-On-Time Zero-Contact Refund Completion Rate: Percentage of eligible refunds settled before their SLA deadline without any inbound customer support contact, confirmed via a valid payout reference and zero subsequent payment reversals.
+**On-Time Zero-Contact Refund Completion Rate**
 
-System Architecture
+Percentage of eligible refunds settled before their SLA deadline without inbound customer support contact, supported by a valid payout reference and no subsequent payment reversal.
 
-text
-                  CUSTOMER
-                     |
-          Customer Streamlit App
-                     |
-              FastAPI Backend
-                     |
-        +------------+-------------+
+## System Architecture
 
-        |            |             |
-   Customer       Refund &       AI Assistant
-   Authentication Operations     Gemini API
+```mermaid
+flowchart TD
+    A[Customer] --> B[Streamlit Customer App]
+    B --> C[FastAPI Backend]
+    C --> D[Authentication]
+    C --> E[Refund & Operations Engine]
+    C --> F[AI Assistant - Gemini]
+    E --> G[Reconciliation & Exception Management]
+    E --> H[SLA Monitoring]
+    F --> I[Policy Retrieval]
+    D --> J[(PostgreSQL)]
+    E --> J
+    F --> J
+    K[Flyway Migrations] --> J
+```
 
-        |            |             |
-        |       Reconciliation   Policy Retrieval
-        |       Exception        Demo Policy
-        |       SLA Monitoring
+## Tech Stack
 
-        |            |
-        +------------+-------------+
-                     |
-                 PostgreSQL
-                     |
-             Flyway Migrations
-Use code with caution.
+Python · Streamlit · FastAPI · PostgreSQL · Gemini API · RAG · Flyway
+
+## Scope & Limitations
+
+Independent functional prototype using simulated booking, payment and refund records. Airline, banking and payment-gateway integrations are not live.
