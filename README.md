@@ -21,31 +21,7 @@ Make flight refunds transparent, accountable and proactive so customers do not h
 
 The prototype explores a unified refund visibility and exception-management workflow connecting customer-facing tracking with internal operations.
 
-## 3. Application Walkthrough
-
-### Customer Experience
-
-Customers verify their booking through a demo OTP flow and access passenger-level refund information.
-
-The interface communicates:
-- Refund lifecycle status.
-- Eligible and outstanding refund amounts.
-- Expected processing dates.
-- Pending reconciliation messages.
-- AI-assisted answers about refund status and policy.
-
-### Operations Experience
-
-The operations dashboard provides a centralized reconciliation queue and an investigation workspace.
-
-It supports:
-- Identification of pending reconciliation cases.
-- Detection of payment reversals and unverified customer credits.
-- Financial revision and payment transaction history.
-- Refund event, lifecycle and fund custody history.
-- Recording investigation outcomes with mandatory supporting notes.
-
-### Screenshots
+## Application Walkthrough
 
 **1. Operations Dashboard**
 
@@ -63,15 +39,13 @@ It supports:
 
 ![Customer AI Assistant](screenshots/04_customer_ai_assistant.webp)
 
-![Reconciliation Evidence](screenshots/05_reconciliation_evidence.webp)
-
 **5. Investigation workspace showing financial revisions, payment allocations, refund events and fund custody records.**
 
-![Reconciliation Resolved](screenshots/06_reconciliation_resolved.webp)
+![Reconciliation Evidence](screenshots/05_reconciliation_evidence.webp)
 
 **6. Operations dashboard after recording the investigation outcome, showing zero pending reconciliations.**
 
----
+![Reconciliation Resolved](screenshots/06_reconciliation_resolved.webp)---
 
 ## 4. Refund Lifecycle
 
